@@ -81,6 +81,7 @@ impl Worker {
     /// account: used whenever a link ends, however it ends.
     pub(super) async fn on_logged_out(&mut self) {
         self.clear_custom_lists();
+        self.clear_newsletter_state();
         self.deferred_incoming.clear();
         self.read_elsewhere = Default::default();
         self.remote_delete = Default::default();
